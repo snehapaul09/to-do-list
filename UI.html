@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Do It.</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+    <link rel="stylesheet" href="UI.css" />
+</head>
+<body>
+
+<div class="wrap">
+
+  <!-- header -->
+  <header>
+    <div class="header-top">
+      <h1>Do It<span class="dot">.</span></h1>
+    </div>
+    <div class="tagline">your quiet corner for things that matter</div>
+    <div class="meta-row">
+      <span class="date" id="today-date"></span>
+      <span class="pill-count" id="remaining-count">0 left</span>
+    </div>
+  </header>
+
+  <!-- input -->
+  <div class="input-section">
+    <div class="input-inner">
+      <label class="input-label" for="task-input">New task</label>
+      <textarea id="task-input" rows="1" placeholder="What needs doing..."></textarea>
+      <div class="priority-row">
+        <button class="prio-btn active" data-p="high">High</button>
+        <button class="prio-btn" data-p="medium">Medium</button>
+        <button class="prio-btn" data-p="low">Low</button>
+      </div>
+    </div>
+    <button class="add-btn" id="add-btn" title="Add task (Enter)">+</button>
+  </div>
+
+  <button id="theme-toggle" class="filter-btn">🌙</button>
+
+  <!-- progress -->
+  <div class="progress-wrap">
+    <div class="progress-label">
+      <span>Progress</span>
+      <span id="progress-text">0 / 0 done</span>
+    </div>
+    <div class="progress-bar">
+      <div class="progress-fill" id="progress-fill"></div>
+    </div>
+  </div>
+
+  <input id="search" placeholder="Search tasks..." style="width:100%; padding:8px; margin-bottom:10px; border-radius:8px;">
+
+  <!-- filters -->
+  <div class="filters">
+    <button class="filter-btn active" data-f="all">All</button>
+    <button class="filter-btn" data-f="active">Active</button>
+    <button class="filter-btn" data-f="done">Done</button>
+    <button class="filter-btn" data-f="high">🔴 High</button>
+    <button class="filter-btn" data-f="medium">🟡 Medium</button>
+    <button class="filter-btn" data-f="low">🟢 Low</button>
+  </div>
+
+  <button id="clear-done" class="filter-btn">Clear Completed</button>
+
+  <!-- task list -->
+  <ul id="task-list"></ul>
+  <div class="empty" id="empty-state">
+    <span class="empty-icon">✦</span>
+    Nothing here — add something above.
+  </div>
+
+  <div class="footer">built with intention &nbsp;·&nbsp; tasks saved locally</div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="UI.js"></script>
+</body>
+</html>
