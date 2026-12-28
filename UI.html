@@ -1,55 +1,245 @@
-  <!-- input -->
-  <div class="input-section">
-    <div class="input-inner">
-      <label class="input-label" for="task-input">New task</label>
-      <textarea id="task-input" rows="1" placeholder="What needs doing..."></textarea>
-      <div class="priority-row" role="group" aria-label="Task priority">
-        <button class="prio-btn active" type="button" data-p="high">High</button>
-        <button class="prio-btn" type="button" data-p="medium">Medium</button>
-        <button class="prio-btn" type="button" data-p="low">Low</button>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Doit — Your Daily Planner</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <main class="wrap">
+
+    <!-- HEADER -->
+    <header class="header">
+
+      <div class="header-top">
+        <div>
+          <p class="eyebrow">YOUR PERSONAL WORKSPACE</p>
+          <h1>Doit<span class="dot">.</span></h1>
+          <p class="tagline">Small steps. Big progress.</p>
+        </div>
+
+        <button id="theme-toggle" class="theme-toggle"
+          type="button" aria-label="Switch to light theme"
+          title="Toggle theme">
+          ☀
+        </button>
       </div>
+
+      <div class="meta-row">
+        <span id="today-date" class="date"></span>
+        <span class="meta-divider"></span>
+        <span id="remaining-count">0 left</span>
+        <span class="pill-count" id="task-count">0 tasks</span>
+      </div>
+
+    </header>
+
+
+    <!-- TASK INPUT -->
+    <section class="input-section">
+
+      <div class="input-inner">
+
+        <label class="input-label" for="task-input">
+          NEW TASK
+        </label>
+
+        <textarea
+          id="task-input"
+          rows="1"
+          maxlength="500"
+          placeholder="What needs doing today?"
+        ></textarea>
+
+        <div class="priority-row" role="group"
+          aria-label="Choose task priority">
+
+          <button class="prio-btn active"
+            type="button" data-p="high"
+            aria-pressed="true">
+            <span class="priority-dot high-dot"></span>
+            High
+          </button>
+
+          <button class="prio-btn"
+            type="button" data-p="medium"
+            aria-pressed="false">
+            <span class="priority-dot medium-dot"></span>
+            Medium
+          </button>
+
+          <button class="prio-btn"
+            type="button" data-p="low"
+            aria-pressed="false">
+            <span class="priority-dot low-dot"></span>
+            Low
+          </button>
+
+        </div>
+
+      </div>
+
+      <button class="add-btn" id="add-btn"
+        type="button" aria-label="Add task"
+        title="Add task">
+        +
+      </button>
+
+    </section>
+
+
+    <!-- PROGRESS -->
+    <section class="progress-wrap">
+
+      <div class="progress-heading">
+        <div>
+          <p class="section-eyebrow">YOUR PROGRESS</p>
+          <h2>Daily overview</h2>
+        </div>
+
+        <span id="progress-text">0 / 0 done</span>
+      </div>
+
+      <div class="progress-bar"
+        id="progress-bar"
+        role="progressbar"
+        aria-label="Task completion progress"
+        aria-valuemin="0"
+        aria-valuemax="100"
+        aria-valuenow="0">
+
+        <div class="progress-fill"
+          id="progress-fill"></div>
+
+      </div>
+
+    </section>
+
+
+    <!-- SEARCH -->
+    <section class="search-wrap">
+
+      <svg class="search-icon"
+        width="18" height="18"
+        viewBox="0 0 24 24"
+        fill="none" stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round">
+
+        <circle cx="11" cy="11" r="8"></circle>
+        <path d="m21 21-4.3-4.3"></path>
+
+      </svg>
+
+      <input
+        id="search"
+        type="search"
+        placeholder="Search your tasks..."
+        aria-label="Search tasks"
+      >
+
+      <span class="search-shortcut">SEARCH</span>
+
+    </section>
+
+
+    <!-- FILTERS -->
+    <section class="toolbar">
+
+      <div class="toolbar-heading">
+        <h2>Your tasks</h2>
+        <button id="clear-done"
+          class="clear-btn"
+          type="button"
+          disabled>
+          Clear completed
+        </button>
+      </div>
+
+      <div class="filters"
+        role="group"
+        aria-label="Filter tasks">
+
+        <button class="filter-btn active"
+          type="button" data-f="all"
+          aria-pressed="true">All</button>
+
+        <button class="filter-btn"
+          type="button" data-f="active"
+          aria-pressed="false">Active</button>
+
+        <button class="filter-btn"
+          type="button" data-f="done"
+          aria-pressed="false">Completed</button>
+
+        <button class="filter-btn priority-filter"
+          type="button" data-f="high"
+          aria-pressed="false">🔴 High</button>
+
+        <button class="filter-btn priority-filter"
+          type="button" data-f="medium"
+          aria-pressed="false">🟡 Medium</button>
+
+        <button class="filter-btn priority-filter"
+          type="button" data-f="low"
+          aria-pressed="false">🟢 Low</button>
+
+      </div>
+
+    </section>
+
+
+    <!-- TASK LIST -->
+    <ul id="task-list" aria-label="Your tasks"></ul>
+
+
+    <!-- EMPTY STATE -->
+    <div class="empty" id="empty-state">
+
+      <span class="empty-icon">✦</span>
+
+      <h3>Nothing here yet</h3>
+
+      <p id="empty-text">
+        Add your first task and make today count.
+      </p>
+
     </div>
-    <button class="add-btn" id="add-btn" type="button" title="Add task (Enter)" aria-label="Add task">+</button>
-  </div>
-  <!-- progress -->
-  <div class="progress-wrap">
-    <div class="progress-label">
-      <span>Progress</span>
-      <span id="progress-text">0 / 0 done</span>
-    </div>
-    <div class="progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-bar">
-      <div class="progress-fill" id="progress-fill"></div>
-    </div>
-  </div>
-  <!-- search -->
-  <div class="search-wrap">
-    <svg class="search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <circle cx="11" cy="11" r="8"></circle>
-      <path d="m21 21-4.3-4.3"></path>
-    </svg>
-    <input id="search" type="search" placeholder="Search tasks..." aria-label="Search tasks" />
-  </div>
-  <!-- filters & actions -->
-  <div class="toolbar">
-    <div class="filters" role="group" aria-label="Filter tasks">
-      <button class="filter-btn active" type="button" data-f="all">All</button>
-      <button class="filter-btn" type="button" data-f="active">Active</button>
-      <button class="filter-btn" type="button" data-f="done">Done</button>
-      <button class="filter-btn" type="button" data-f="high">🔴 High</button>
-      <button class="filter-btn" type="button" data-f="medium">🟡 Medium</button>
-      <button class="filter-btn" type="button" data-f="low">🟢 Low</button>
-    </div>
-    <button id="clear-done" class="clear-btn" type="button" disabled>Clear Completed</button>
-  </div>
-  <!-- task list -->
-  <ul id="task-list"></ul>
-  <div class="empty" id="empty-state">
-    <span class="empty-icon">✦</span>
-    <span id="empty-text">Nothing here — add something above.</span>
-  </div>
-  <div class="footer">built with intention &nbsp;·&nbsp; tasks saved locally</div>
-</div>
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="UI.js"></script>
+
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <span>BUILT WITH INTENTION</span>
+      <span class="footer-dot">·</span>
+      <span>YOUR TASKS, SAVED LOCALLY</span>
+    </footer>
+
+  </main>
+
+
+  <!-- TOAST -->
+  <div class="toast"
+    id="toast"
+    role="status"
+    aria-live="polite"></div>
+
+
+  <!-- JAVASCRIPT -->
+  <script src="UI.js"></script>
+
 </body>
 </html>
