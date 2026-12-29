@@ -758,9 +758,7 @@ $("#search").addEventListener("input", event => {
 });
 
 
-/* =====================================
-   20. CLEAR COMPLETED TASKS
-===================================== */
+/* 20. CLEAR COMPLETED TASKS*/
 
 $("#clear-done").addEventListener("click", () => {
 
@@ -787,9 +785,7 @@ $("#clear-done").addEventListener("click", () => {
 });
 
 
-/* =====================================
-   21. DARK & LIGHT THEME
-===================================== */
+/* 21. DARK & LIGHT THEME */
 
 function setTheme(theme) {
 
@@ -846,9 +842,7 @@ $("#theme-toggle").addEventListener("click", () => {
 });
 
 
-/* =====================================
-   22. INITIALIZE APPLICATION
-===================================== */
+/*22. INITIALIZE APPLICATION*/
 
 function init() {
 
