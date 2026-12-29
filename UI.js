@@ -608,9 +608,7 @@ function updateEmptyState(visibleTasks) {
 }
 
 
-/* =====================================
-   17. RENDER TASKS
-===================================== */
+/*17. RENDER tasks */
 
 function renderTasks() {
 
