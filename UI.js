@@ -698,9 +698,7 @@ function renderTasks() {
 }
 
 
-/* =====================================
-   18. TASK LIST EVENT DELEGATION
-===================================== */
+/* 18. TASK LIST EVENT DELEGATION*/
 
 $("#task-list").addEventListener("change", event => {
 
@@ -743,9 +741,7 @@ $("#task-list").addEventListener("click", event => {
 });
 
 
-/* =====================================
-   19. SEARCH TASKS
-===================================== */
+/* 19. SEARCH TASKS*/
 
 $("#search").addEventListener("input", event => {
 
