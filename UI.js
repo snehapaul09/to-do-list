@@ -357,9 +357,7 @@ function editTask(id) {
 }
 
 
-/* =====================================
-   13. TASK HTML TEMPLATE
-===================================== */
+/*13. TASK HTML TEMPLATE*/
 
 function createTaskHTML(task) {
 
@@ -470,9 +468,7 @@ function createTaskHTML(task) {
 }
 
 
-/* =====================================
-   14. TASK FILTERING & SEARCH
-===================================== */
+/* 14. TASK FILTERING & SEARCH*/
 
 function getFilteredTasks() {
 
@@ -515,9 +511,7 @@ function getFilteredTasks() {
 }
 
 
-/* =====================================
-   15. UPDATE PROGRESS
-===================================== */
+/*15. UPDATE PROGRESS*/
 
 function updateProgress() {
 
@@ -572,9 +566,7 @@ function updateProgress() {
 }
 
 
-/* =====================================
-   16. EMPTY STATE
-===================================== */
+/*16. EMPTY STATE*/
 
 function updateEmptyState(visibleTasks) {
 
