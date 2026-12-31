@@ -67,9 +67,7 @@ function saveTasks() {
 }
 
 
-/* =====================================
-   3. HELPER FUNCTIONS
-===================================== */
+/*3. HELPER FUNCTIONS*/
 
 function generateId() {
   return (
