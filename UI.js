@@ -1,7 +1,5 @@
 
-/* =====================================
-   1. INITIAL STATE
-===================================== */
+/*1. INITIAL STATE*/
 
 const STORAGE_KEY = "doit_tasks";
 const THEME_KEY = "doit_theme";
