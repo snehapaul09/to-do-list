@@ -263,9 +263,7 @@ $("#task-input").addEventListener("keydown", event => {
 });
 
 
-/* =====================================
-   10. TOGGLE TASK COMPLETION
-===================================== */
+/*10. TOGGLE TASK COMPLETION*/
 
 function toggleTask(id) {
 
@@ -288,9 +286,7 @@ function toggleTask(id) {
 }
 
 
-/* =====================================
-   11. DELETE TASK
-===================================== */
+/* 11. DELETE TASK */
 
 function deleteTask(id) {
 
