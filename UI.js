@@ -106,9 +106,7 @@ function formatTime(timestamp) {
 }
 
 
-/* =====================================
-   4. TOAST NOTIFICATION
-===================================== */
+/*4. TOAST NOTIFICATION*/
 
 function showToast(message) {
   const toast = $("#toast");
