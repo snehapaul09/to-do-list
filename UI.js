@@ -136,9 +136,7 @@ function setDate() {
 }
 
 
-/* =====================================
-   6. PRIORITY SELECTION
-===================================== */
+/*6. PRIORITY SELECTION*/
 
 $$(".prio-btn").forEach(button => {
 
