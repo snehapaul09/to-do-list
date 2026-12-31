@@ -231,9 +231,7 @@ function addTask() {
 $("#add-btn").addEventListener("click", addTask);
 
 
-/* =====================================
-   9. TEXTAREA AUTO RESIZE
-===================================== */
+/*9. TEXTAREA AUTO RESIZE*/
 
 $("#task-input").addEventListener("input", function() {
 
