@@ -124,9 +124,7 @@ function showToast(message) {
 }
 
 
-/* =====================================
-   5. DATE HEADER
-===================================== */
+/*5. DATE HEADER*/
 
 function setDate() {
   const today = new Date();
