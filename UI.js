@@ -17,9 +17,7 @@ let searchQuery = "";
 let toastTimer;
 
 
-/* =====================================
-   2. LOAD & SAVE TASKS
-===================================== */
+/*2. LOAD & SAVE TASKS*/
 
 function loadTasks() {
   try {
